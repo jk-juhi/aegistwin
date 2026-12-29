@@ -1,0 +1,42 @@
+# Reverse proxy with automatic HTTPS (Let's Encrypt for a real public DNS name; a locally-trusted certificate for "localhost").
+# /api, /ws and the health endpoints go to the FastAPI service; /grafana (observability profile) to Grafana; everything else to the Next.js web app.
+# /metrics is never exposed publicly.
+{$AEGIS_DOMAIN:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	@metrics path /metrics /metrics/*
+	respond @metrics 404
+
+	@backend path /api/* /ws /healthz /readyz
+	handle @backend {
+		reverse_proxy backend:8000 {
+			header_up X-Forwarded-Proto {scheme}
+			flush_interval -1
+		}
+	}
+
+	# Grafana is configured with serve_from_sub_path, so the prefix is NOT stripped. It needs its own (looser) CSP, so none is added here.
+	handle /grafana/* {
+		reverse_proxy grafana:3000
+	}
+
+	# Web app. Next.js emits inline scripts/styles, hence 'unsafe-inline' (nonce-based CSP is listed under future work in docs/SECURITY.md).
+	handle {
+		header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		reverse_proxy web:3000
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

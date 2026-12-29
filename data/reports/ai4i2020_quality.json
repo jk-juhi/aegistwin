@@ -1,0 +1,306 @@
+{
+  "dataset": "ai4i2020",
+  "version": "e67c53df06cf",
+  "generated_at": "2026-12-29T15:14:06+00:00",
+  "source": "UCI ML Repository #601 \u2013 AI4I 2020 Predictive Maintenance Dataset (Matzka, 2020), DOI 10.24432/C5HS5C",
+  "licence": "CC BY 4.0",
+  "notes": [
+    "The dataset is SYNTHETIC (published as such by its author) and failure labels follow explicit threshold rules (tool wear, heat dissipation, power, overstrain, random). High scores therefore partly reflect rule recovery and must not be read as field accuracy.",
+    "Failure-mode columns (TWF/HDF/PWF/OSF/RNF) are LABEL-DERIVED and excluded from model features to avoid target leakage.",
+    "Outliers are reported but kept: extreme torque/wear values are exactly the failure signal.",
+    "Missing-value strategy: none present; training pipeline still applies median imputation fitted on the training split."
+  ],
+  "summary": {
+    "raw_rows": 10000,
+    "rows_after_cleaning": 10000,
+    "duplicate_feature_rows_removed": 0,
+    "train_rows": 8000,
+    "test_rows": 2000,
+    "split": "stratified 80/20, seed 42",
+    "failure_rate": "3.3900%"
+  },
+  "validation": [
+    {
+      "name": "expected columns present",
+      "passed": true,
+      "detail": "14 columns"
+    },
+    {
+      "name": "no missing values",
+      "passed": true,
+      "detail": "0 missing cells"
+    },
+    {
+      "name": "udi unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "type in {L,M,H}",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "air temperature physically plausible (280-320 K)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "process temperature physically plausible (290-330 K)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "rpm in 0-5000",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "torque in 0-100 Nm",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tool wear in 0-300 min",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "labels binary",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "machine_failure == any(failure mode) (informational)",
+      "passed": true,
+      "detail": "27 rows disagree; kept as published"
+    }
+  ],
+  "outliers": {
+    "air_temp_k": {
+      "iqr_lower": 293.5,
+      "iqr_upper": 306.29999999999995,
+      "iqr_outliers": 0,
+      "iqr_outlier_pct": 0.0,
+      "z4_outliers": 0
+    },
+    "process_temp_k": {
+      "iqr_lower": 305.35,
+      "iqr_upper": 314.55000000000007,
+      "iqr_outliers": 0,
+      "iqr_outlier_pct": 0.0,
+      "z4_outliers": 0
+    },
+    "rpm": {
+      "iqr_lower": 1139.5,
+      "iqr_upper": 1895.5,
+      "iqr_outliers": 418,
+      "iqr_outlier_pct": 4.18,
+      "z4_outliers": 77
+    },
+    "torque_nm": {
+      "iqr_lower": 12.800000000000011,
+      "iqr_upper": 67.19999999999999,
+      "iqr_outliers": 69,
+      "iqr_outlier_pct": 0.69,
+      "z4_outliers": 0
+    },
+    "tool_wear_min": {
+      "iqr_lower": -110.5,
+      "iqr_upper": 325.5,
+      "iqr_outliers": 0,
+      "iqr_outlier_pct": 0.0,
+      "z4_outliers": 0
+    },
+    "power_w": {
+      "iqr_lower": 3398.4571229289286,
+      "iqr_upper": 9165.730084536,
+      "iqr_outliers": 60,
+      "iqr_outlier_pct": 0.6,
+      "z4_outliers": 5
+    }
+  },
+  "class_balance": {
+    "machine_failure=0": 9661,
+    "machine_failure=1": 339,
+    "TWF=1": 46,
+    "HDF=1": 115,
+    "PWF=1": 95,
+    "OSF=1": 98,
+    "RNF=1": 19
+  },
+  "profile": {
+    "udi": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 10000,
+      "min": 1.0,
+      "max": 10000.0,
+      "mean": 5000.5,
+      "std": 2886.75133
+    },
+    "product_id": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 10000
+    },
+    "type": {
+      "dtype": "str",
+      "missing": 0,
+      "unique": 3
+    },
+    "air_temp_k": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 93,
+      "min": 295.3,
+      "max": 304.5,
+      "mean": 300.00493,
+      "std": 2.00016
+    },
+    "process_temp_k": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 82,
+      "min": 305.7,
+      "max": 313.8,
+      "mean": 310.00556,
+      "std": 1.48366
+    },
+    "rpm": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 941,
+      "min": 1168.0,
+      "max": 2886.0,
+      "mean": 1538.7761,
+      "std": 179.27513
+    },
+    "torque_nm": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 577,
+      "min": 3.8,
+      "max": 76.6,
+      "mean": 39.98691,
+      "std": 9.96844
+    },
+    "tool_wear_min": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 246,
+      "min": 0.0,
+      "max": 253.0,
+      "mean": 107.951,
+      "std": 63.65096
+    },
+    "temp_diff_k": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 83,
+      "min": 7.599999999999966,
+      "max": 12.100000000000023,
+      "mean": 10.00063,
+      "std": 1.00104
+    },
+    "power_w": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 9118,
+      "min": 1148.4406104462846,
+      "max": 10469.923004765633,
+      "mean": 6279.74495,
+      "std": 1067.36492
+    },
+    "wear_torque": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 8563,
+      "min": 0.0,
+      "max": 16497.0,
+      "mean": 4314.66455,
+      "std": 2826.42636
+    },
+    "type_L": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.6,
+      "std": 0.4899
+    },
+    "type_M": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.2997,
+      "std": 0.45813
+    },
+    "type_H": {
+      "dtype": "float64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.1003,
+      "std": 0.3004
+    },
+    "machine_failure": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.0339,
+      "std": 0.18097
+    },
+    "twf": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.0046,
+      "std": 0.06767
+    },
+    "hdf": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.0115,
+      "std": 0.10662
+    },
+    "pwf": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.0095,
+      "std": 0.097
+    },
+    "osf": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.0098,
+      "std": 0.09851
+    },
+    "rnf": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.0019,
+      "std": 0.04355
+    }
+  }
+}

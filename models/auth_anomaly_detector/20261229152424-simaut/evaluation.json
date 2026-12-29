@@ -1,0 +1,38 @@
+{
+  "task": "abnormal authentication event detection (event level)",
+  "training_data": "SIMULATED benign auth logs",
+  "model": "isolation_forest",
+  "test": {
+    "threshold": 0.5,
+    "n": 558,
+    "positives": 113,
+    "precision": 0.8095238095238095,
+    "recall": 0.6017699115044248,
+    "f1": 0.6903553299492385,
+    "roc_auc": 0.8661230983394651,
+    "pr_auc": 0.6660169462124175,
+    "brier": 0.09875390245477576,
+    "confusion_matrix": {
+      "tn": 429,
+      "fp": 16,
+      "fn": 45,
+      "tp": 68
+    }
+  },
+  "benign_false_positive_rate": 0.006060606060606061,
+  "test_events": 558,
+  "test_attack_events": 113,
+  "features": [
+    "fail_count_user",
+    "fail_count_ip",
+    "distinct_users_ip",
+    "distinct_targets_user",
+    "new_ip",
+    "off_shift_hours",
+    "success_after_fails",
+    "target_criticality",
+    "is_success"
+  ],
+  "train_seconds": 0.4,
+  "limitations": "Trained and evaluated on simulated auth logs with three attack patterns written by the same authors. Real environments need local baselines; rule-based detections run alongside this model."
+}

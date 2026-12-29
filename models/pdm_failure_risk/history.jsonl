@@ -1,0 +1,4 @@
+{"at": "2026-12-29T15:20:49+00:00", "event": "registered", "version": "20261229152049-e67c53"}
+{"at": "2026-12-29T15:20:49+00:00", "event": "promoted", "version": "20261229152049-e67c53", "previous": null, "reason": "initial registration"}
+{"at": "2026-12-29T15:34:39+00:00", "event": "registered", "version": "20261229153439-e67c53"}
+{"at": "2026-12-29T15:34:39+00:00", "event": "promoted", "version": "20261229153439-e67c53", "previous": "20261229152049-e67c53", "reason": "initial registration"}

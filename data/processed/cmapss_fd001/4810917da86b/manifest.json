@@ -1,0 +1,55 @@
+{
+  "dataset": "cmapss_fd001",
+  "version": "4810917da86b",
+  "pipeline_version": "1.0.0",
+  "created_at": "2026-12-29T15:14:06+00:00",
+  "raw_sha256": {
+    "CMAPSSData.zip": "74bef434a34db25c7bf72e668ea4cd52afe5f2cf8e44367c55a82bfd91a5a34f"
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/cmapss_fd001/4810917da86b/train.parquet",
+      "rows": 20631,
+      "sha256": "fb0e9b766a8167c39035048f6f7c2e8e8e5beb0a3dea310c7d7c86c9cf9ee9e2"
+    },
+    "test": {
+      "path": "data/processed/cmapss_fd001/4810917da86b/test.parquet",
+      "rows": 13096,
+      "sha256": "855f8b3b5d73604644b6e22d59ed15148e843627b9bbe9972bff71c6f472e1e4"
+    },
+    "test_rul": {
+      "path": "data/processed/cmapss_fd001/4810917da86b/test_rul.parquet",
+      "rows": 100,
+      "sha256": "b33743260a9f2c5c0d40d42505b3b09d8c522fe976453f31747ecabda6c50885"
+    }
+  },
+  "meta": {
+    "rul_clip": 125,
+    "dropped_constant_channels": [
+      "op3",
+      "s1",
+      "s5",
+      "s10",
+      "s16",
+      "s18",
+      "s19"
+    ],
+    "sensors": [
+      "s2",
+      "s3",
+      "s4",
+      "s6",
+      "s7",
+      "s8",
+      "s9",
+      "s11",
+      "s12",
+      "s13",
+      "s14",
+      "s15",
+      "s17",
+      "s20",
+      "s21"
+    ]
+  }
+}

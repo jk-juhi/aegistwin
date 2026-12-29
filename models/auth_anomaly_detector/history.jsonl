@@ -1,0 +1,4 @@
+{"at": "2026-12-29T15:24:24+00:00", "event": "registered", "version": "20261229152424-simaut"}
+{"at": "2026-12-29T15:24:24+00:00", "event": "promoted", "version": "20261229152424-simaut", "previous": null, "reason": "initial registration"}
+{"at": "2026-12-29T16:15:31+00:00", "event": "registered", "version": "20261229161531-simaut"}
+{"at": "2026-12-29T16:15:31+00:00", "event": "promoted", "version": "20261229161531-simaut", "previous": "20261229152424-simaut", "reason": "initial registration"}

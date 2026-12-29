@@ -1,0 +1,197 @@
+{
+  "dataset": "kddcup99",
+  "version": "c78f951627fd",
+  "generated_at": "2026-12-29T15:14:20+00:00",
+  "source": "UCI ML Repository #130 \u2013 KDD Cup 1999 Data (Stolfo et al., 1999), DOI 10.24432/C51C7N; 10 % subset (figshare mirror used by scikit-learn)",
+  "licence": "CC BY 4.0",
+  "notes": [
+    "1998 DARPA/MIT Lincoln Lab simulated network traffic: a standard benchmark, but old and known to be unrepresentative of modern traffic. Scores indicate benchmark performance only.",
+    "348435 duplicate records (70.5% of the raw 10 % file) removed BEFORE the train/test split; naive random splits of the raw file leak duplicates and inflate results.",
+    "u2r and r2l are extremely rare; per-class metrics are reported separately and treated with caution.",
+    "In AEGISTWIN, held-out KDD test records are replayed as 'network connection events' attached to SIMULATED assets and labelled as dataset-derived."
+  ],
+  "summary": {
+    "raw_rows": 494021,
+    "rows_after_dedup": 145586,
+    "duplicates_removed": 348435,
+    "train_rows": 116468,
+    "test_rows": 29118,
+    "split": "stratified 80/20 by category, seed 42"
+  },
+  "validation": [
+    {
+      "name": "41 feature columns + label",
+      "passed": true,
+      "detail": "shape=(494021, 43)"
+    },
+    {
+      "name": "no missing values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all labels map to a category",
+      "passed": true,
+      "detail": "unmapped: []"
+    },
+    {
+      "name": "rates within [0,1]",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "outliers": {
+    "duration": {
+      "iqr_lower": 0.0,
+      "iqr_upper": 0.0,
+      "iqr_outliers": 10611,
+      "iqr_outlier_pct": 7.288,
+      "z4_outliers": 1193
+    },
+    "src_bytes": {
+      "iqr_lower": -432.0,
+      "iqr_upper": 720.0,
+      "iqr_outliers": 13412,
+      "iqr_outlier_pct": 9.212,
+      "z4_outliers": 1
+    },
+    "dst_bytes": {
+      "iqr_lower": -1747.125,
+      "iqr_upper": 2911.875,
+      "iqr_outliers": 19789,
+      "iqr_outlier_pct": 13.593,
+      "z4_outliers": 102
+    },
+    "count": {
+      "iqr_lower": -193.0,
+      "iqr_upper": 327.0,
+      "iqr_outliers": 1034,
+      "iqr_outlier_pct": 0.71,
+      "z4_outliers": 804
+    },
+    "srv_count": {
+      "iqr_lower": -17.5,
+      "iqr_upper": 34.5,
+      "iqr_outliers": 6638,
+      "iqr_outlier_pct": 4.56,
+      "z4_outliers": 1254
+    }
+  },
+  "class_balance": {
+    "normal": 87832,
+    "dos": 54572,
+    "probe": 2131,
+    "r2l": 999,
+    "u2r": 52
+  },
+  "profile": {
+    "duration": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2495,
+      "min": 0.0,
+      "max": 58329.0,
+      "mean": 132.02518,
+      "std": 1224.15285
+    },
+    "src_bytes": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 3300,
+      "min": 0.0,
+      "max": 693375640.0,
+      "mean": 7995.69963,
+      "std": 1820377.00304
+    },
+    "dst_bytes": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 10725,
+      "min": 0.0,
+      "max": 5155468.0,
+      "mean": 2859.78002,
+      "std": 60809.58167
+    },
+    "land": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.00014,
+      "std": 0.01172
+    },
+    "wrong_fragment": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 3,
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 0.0202,
+      "std": 0.23937
+    },
+    "urgent": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 4,
+      "min": 0.0,
+      "max": 3.0,
+      "mean": 5e-05,
+      "std": 0.01015
+    },
+    "hot": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 22,
+      "min": 0.0,
+      "max": 30.0,
+      "mean": 0.10017,
+      "std": 1.42679
+    },
+    "num_failed_logins": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 6,
+      "min": 0.0,
+      "max": 5.0,
+      "mean": 0.00052,
+      "std": 0.02859
+    },
+    "logged_in": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.49149,
+      "std": 0.49993
+    },
+    "num_compromised": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 23,
+      "min": 0.0,
+      "max": 884.0,
+      "mean": 0.02618,
+      "std": 3.31136
+    },
+    "root_shell": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 2,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.00038,
+      "std": 0.01943
+    },
+    "su_attempted": {
+      "dtype": "int64",
+      "missing": 0,
+      "unique": 3,
+      "min": 0.0,
+      "max": 2.0,
+      "mean": 0.00012,
+      "std": 0.01435
+    }
+  }
+}

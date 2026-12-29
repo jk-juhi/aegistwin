@@ -1,0 +1,267 @@
+{
+  "task": "network connection classification (5 classes)",
+  "dataset": "kddcup99",
+  "dataset_version": "c78f951627fd",
+  "selected_family": "xgboost",
+  "selection_criterion": "best 3-fold CV macro-F1 on training split",
+  "cv": {
+    "random_forest": {
+      "cv_macro_f1": 0.9367597499970783,
+      "cv_accuracy": 0.9991156369131435
+    },
+    "xgboost": {
+      "cv_macro_f1": 0.9398383091127304,
+      "cv_accuracy": 0.9993818044441392
+    }
+  },
+  "test": {
+    "random_forest": {
+      "accuracy": 0.9994505117109692,
+      "macro_f1": 0.9601602740912389,
+      "per_class": {
+        "normal": {
+          "precision": 0.9992035951988167,
+          "recall": 0.9998861501679285,
+          "f1-score": 0.9995447561600183,
+          "support": 17567.0
+        },
+        "dos": {
+          "precision": 1.0,
+          "recall": 0.9999083829592305,
+          "f1-score": 0.9999541893810986,
+          "support": 10915.0
+        },
+        "probe": {
+          "precision": 0.9976303317535545,
+          "recall": 0.9882629107981221,
+          "f1-score": 0.9929245283018868,
+          "support": 426.0
+        },
+        "r2l": {
+          "precision": 0.9948979591836735,
+          "recall": 0.975,
+          "f1-score": 0.9848484848484849,
+          "support": 200.0
+        },
+        "u2r": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1-score": 0.8235294117647058,
+          "support": 10.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          17565,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          10914,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          421,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          195,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "binary_attack_vs_normal": {
+        "roc_auc": 0.9999990365491226,
+        "pr_auc": 0.9999985116266337
+      }
+    },
+    "xgboost": {
+      "accuracy": 0.9996222268012913,
+      "macro_f1": 0.9862660430670074,
+      "per_class": {
+        "normal": {
+          "precision": 0.9996584699453552,
+          "recall": 0.9997153754198213,
+          "f1-score": 0.9996869218727764,
+          "support": 17567.0
+        },
+        "dos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10915.0
+        },
+        "probe": {
+          "precision": 0.990632318501171,
+          "recall": 0.9929577464788732,
+          "f1-score": 0.9917936694021102,
+          "support": 426.0
+        },
+        "r2l": {
+          "precision": 0.9949748743718593,
+          "recall": 0.99,
+          "f1-score": 0.9924812030075187,
+          "support": 200.0
+        },
+        "u2r": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          17562,
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          10915,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          423,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          198,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "binary_attack_vs_normal": {
+        "roc_auc": 0.9999963728908144,
+        "pr_auc": 0.9999946651637934
+      }
+    }
+  },
+  "selected_test": {
+    "accuracy": 0.9996222268012913,
+    "macro_f1": 0.9862660430670074,
+    "per_class": {
+      "normal": {
+        "precision": 0.9996584699453552,
+        "recall": 0.9997153754198213,
+        "f1-score": 0.9996869218727764,
+        "support": 17567.0
+      },
+      "dos": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10915.0
+      },
+      "probe": {
+        "precision": 0.990632318501171,
+        "recall": 0.9929577464788732,
+        "f1-score": 0.9917936694021102,
+        "support": 426.0
+      },
+      "r2l": {
+        "precision": 0.9949748743718593,
+        "recall": 0.99,
+        "f1-score": 0.9924812030075187,
+        "support": 200.0
+      },
+      "u2r": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 10.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        17562,
+        0,
+        4,
+        1,
+        0
+      ],
+      [
+        0,
+        10915,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        423,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        198,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "binary_attack_vs_normal": {
+      "roc_auc": 0.9999963728908144,
+      "pr_auc": 0.9999946651637934
+    }
+  },
+  "novelty_detector": {
+    "roc_auc": 0.9941720486815022,
+    "pr_auc": 0.9924161364325277,
+    "threshold": 0.543334953086544,
+    "flag_rate_by_class": {
+      "normal": 0.010588034382649285,
+      "dos": 0.9599633531836922,
+      "probe": 0.6103286384976526,
+      "r2l": 0.095,
+      "u2r": 0.2
+    },
+    "note": "threshold = 99th percentile of held-out normal training scores (1 % nominal false-positive rate)"
+  },
+  "train_rows": 116468,
+  "test_rows": 29118,
+  "train_seconds": 17.6,
+  "limitations": "KDD Cup 99 is a 1998-99 simulated benchmark; scores indicate benchmark performance only. u2r/r2l have very few examples; their per-class metrics are high-variance. In AEGISTWIN, test-split records are replayed as events on SIMULATED assets (origin: dataset_replay:kddcup99)."
+}

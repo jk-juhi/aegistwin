@@ -1,0 +1,19 @@
+{
+  "name": "auth_anomaly_detector",
+  "version": "20261229161531-simaut",
+  "kind": "baseline",
+  "created_at": "2026-12-29T16:15:31+00:00",
+  "artifact_sha256": "940383cbb7bebe988f0366d75c84050f9fc74b78764a8f82fbf10d5bf7c2bde7",
+  "artifact_bytes": 256078,
+  "family": "isolation_forest",
+  "dataset": "simulated benign auth logs",
+  "task": "auth_anomaly",
+  "note": "development baseline trained on simulated data",
+  "headline": {
+    "precision": 0.8620689655172413,
+    "recall": 0.1953125,
+    "f1": 0.3184713375796178,
+    "roc_auc": 0.9051753548034935,
+    "pr_auc": 0.814159990516598
+  }
+}

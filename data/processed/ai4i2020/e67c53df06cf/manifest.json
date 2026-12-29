@@ -1,0 +1,39 @@
+{
+  "dataset": "ai4i2020",
+  "version": "e67c53df06cf",
+  "pipeline_version": "1.0.0",
+  "created_at": "2026-12-29T15:14:06+00:00",
+  "raw_sha256": {
+    "ai4i.zip": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252"
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/ai4i2020/e67c53df06cf/train.parquet",
+      "rows": 8000,
+      "sha256": "7f36f3d12903d4c5defb38aa7e04ac98550e768be7d56113bdeacdb299f189b8"
+    },
+    "test": {
+      "path": "data/processed/ai4i2020/e67c53df06cf/test.parquet",
+      "rows": 2000,
+      "sha256": "7142596970337c6590c412e4b55216175c827d1ece16436d5e884f2b147e2ea3"
+    }
+  },
+  "meta": {
+    "seed": 42,
+    "test_size": 0.2,
+    "target": "machine_failure",
+    "features": [
+      "air_temp_k",
+      "process_temp_k",
+      "rpm",
+      "torque_nm",
+      "tool_wear_min",
+      "temp_diff_k",
+      "power_w",
+      "wear_torque",
+      "type_L",
+      "type_M",
+      "type_H"
+    ]
+  }
+}

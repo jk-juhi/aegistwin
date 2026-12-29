@@ -1,0 +1,198 @@
+{
+  "task": "unsupervised anomaly detection on rated-value-normalised telemetry",
+  "training_data": "SIMULATED healthy telemetry (seed 11)",
+  "selected_family": "one_class_svm",
+  "selection_criterion": "best PR-AUC on validation fault run (seed 14); ties broken by validation F1",
+  "false_alarm_budget": "threshold at the 99.5% quantile of healthy validation scores",
+  "families": {
+    "isolation_forest": {
+      "recall_by_severity": {
+        "mild (<0.4)": 0.28207236842105265,
+        "moderate (0.4-0.7)": 0.43782969103240393,
+        "severe (>=0.7)": 0.9466911764705882
+      },
+      "val_pr_auc": 0.8264276604965237,
+      "val_roc_auc": 0.9657078462601797,
+      "test_per_tick": {
+        "threshold": 0.5,
+        "n": 22066,
+        "positives": 3087,
+        "precision": 0.8855384615384615,
+        "recall": 0.4661483641075478,
+        "f1": 0.6107809847198642,
+        "roc_auc": 0.9633252602022596,
+        "pr_auc": 0.8225046201231017,
+        "brier": 0.07447258112177203,
+        "confusion_matrix": {
+          "tn": 18793,
+          "fp": 186,
+          "fn": 1648,
+          "tp": 1439
+        }
+      },
+      "threshold_raw": 0.5974217579348539,
+      "test_alarm_rule": {
+        "faults": 12,
+        "detected": 9,
+        "median_delay_s": 32.0,
+        "p90_delay_s": 98.4,
+        "false_alarms_per_1000_healthy_ticks": 3.6659513590844064
+      },
+      "val_f1": 0.6183635227982511
+    },
+    "one_class_svm": {
+      "recall_by_severity": {
+        "mild (<0.4)": 0.9555921052631579,
+        "moderate (0.4-0.7)": 0.987189148455162,
+        "severe (>=0.7)": 0.9908088235294118
+      },
+      "val_pr_auc": 0.9920496238663682,
+      "val_roc_auc": 0.9975829151265639,
+      "test_per_tick": {
+        "threshold": 0.5,
+        "n": 22066,
+        "positives": 3087,
+        "precision": 0.9531497309275087,
+        "recall": 0.9753806284418529,
+        "f1": 0.9641370477105348,
+        "roc_auc": 0.9975431389540002,
+        "pr_auc": 0.9929748590032473,
+        "brier": 0.00806138691546566,
+        "confusion_matrix": {
+          "tn": 18831,
+          "fp": 148,
+          "fn": 76,
+          "tp": 3011
+        }
+      },
+      "threshold_raw": 0.8386775290991517,
+      "test_alarm_rule": {
+        "faults": 12,
+        "detected": 12,
+        "median_delay_s": 14.0,
+        "p90_delay_s": 28.6,
+        "false_alarms_per_1000_healthy_ticks": 1.4753218884120172
+      },
+      "val_f1": 0.9618986115595738
+    },
+    "autoencoder": {
+      "recall_by_severity": {
+        "mild (<0.4)": 0.7631578947368421,
+        "moderate (0.4-0.7)": 0.9743782969103241,
+        "severe (>=0.7)": 0.9834558823529411
+      },
+      "val_pr_auc": 0.9873020744776938,
+      "val_roc_auc": 0.9965981675698597,
+      "test_per_tick": {
+        "threshold": 0.5,
+        "n": 22066,
+        "positives": 3087,
+        "precision": 0.9704225352112676,
+        "recall": 0.8927761580822805,
+        "f1": 0.9299814408638434,
+        "roc_auc": 0.9900191460143329,
+        "pr_auc": 0.97268044408021,
+        "brier": 0.017007544191684792,
+        "confusion_matrix": {
+          "tn": 18895,
+          "fp": 84,
+          "fn": 331,
+          "tp": 2756
+        }
+      },
+      "threshold_raw": 1.2787503333324,
+      "test_alarm_rule": {
+        "faults": 12,
+        "detected": 12,
+        "median_delay_s": 19.0,
+        "p90_delay_s": 27.700000000000003,
+        "false_alarms_per_1000_healthy_ticks": 0.13412017167381973
+      },
+      "val_f1": 0.9485414618157981
+    }
+  },
+  "selected_test": {
+    "threshold": 0.5,
+    "n": 22066,
+    "positives": 3087,
+    "precision": 0.9531497309275087,
+    "recall": 0.9753806284418529,
+    "f1": 0.9641370477105348,
+    "roc_auc": 0.9975431389540002,
+    "pr_auc": 0.9929748590032473,
+    "brier": 0.00806138691546566,
+    "confusion_matrix": {
+      "tn": 18831,
+      "fp": 148,
+      "fn": 76,
+      "tp": 3011
+    }
+  },
+  "selected_alarm_rule": {
+    "faults": 12,
+    "detected": 12,
+    "median_delay_s": 14.0,
+    "p90_delay_s": 28.6,
+    "false_alarms_per_1000_healthy_ticks": 1.4753218884120172
+  },
+  "ai4i_benchmark": {
+    "isolation_forest": {
+      "n": 2000,
+      "positives": 68,
+      "precision": 0.4642857142857143,
+      "recall": 0.19117647058823528,
+      "f1": 0.2708333333333333,
+      "roc_auc": 0.8623949579831932,
+      "pr_auc": 0.27045490435772573,
+      "confusion_matrix": {
+        "tn": 1917,
+        "fp": 15,
+        "fn": 55,
+        "tp": 13
+      }
+    },
+    "one_class_svm": {
+      "n": 2000,
+      "positives": 68,
+      "precision": 0.5757575757575758,
+      "recall": 0.27941176470588236,
+      "f1": 0.37623762376237624,
+      "roc_auc": 0.8781817074655949,
+      "pr_auc": 0.40454617566697704,
+      "confusion_matrix": {
+        "tn": 1918,
+        "fp": 14,
+        "fn": 49,
+        "tp": 19
+      }
+    },
+    "autoencoder": {
+      "n": 2000,
+      "positives": 68,
+      "precision": 0.21052631578947367,
+      "recall": 0.058823529411764705,
+      "f1": 0.09195402298850575,
+      "roc_auc": 0.6430626598465473,
+      "pr_auc": 0.09800926235888112,
+      "confusion_matrix": {
+        "tn": 1917,
+        "fp": 15,
+        "fn": 64,
+        "tp": 4
+      }
+    }
+  },
+  "features": [
+    "temp_rise_ratio",
+    "humidity_pct",
+    "vibration_ratio",
+    "pressure_ratio",
+    "rpm_ratio",
+    "torque_ratio",
+    "energy_ratio",
+    "energy_per_rpm_ratio"
+  ],
+  "train_rows": 28310,
+  "train_seconds": 21.3,
+  "limitations": "Trained and evaluated on SIMULATED data whose fault physics were written by the same authors; results show the pipeline works, NOT that it will detect real machine faults. Re-train on authorised customer baselines before operational use."
+}

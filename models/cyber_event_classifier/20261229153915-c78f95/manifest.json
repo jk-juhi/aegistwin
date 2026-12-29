@@ -1,0 +1,17 @@
+{
+  "name": "cyber_event_classifier",
+  "version": "20261229153915-c78f95",
+  "kind": "trained",
+  "created_at": "2026-12-29T15:39:15+00:00",
+  "artifact_sha256": "2bc5105249b94336e1530ad914b2a8a64e61b59ebb7518d9ff2695cff6645b62",
+  "artifact_bytes": 1848555,
+  "family": "xgboost",
+  "dataset": "kddcup99",
+  "dataset_version": "c78f951627fd",
+  "task": "security_event_classification",
+  "headline": {
+    "accuracy": 0.9996222268012913,
+    "macro_f1": 0.9862660430670074,
+    "attack_roc_auc": 0.9999963728908144
+  }
+}

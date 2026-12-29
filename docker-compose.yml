@@ -1,0 +1,131 @@
+# AEGISTWIN production-style stack: Caddy (automatic HTTPS) -> Next.js web + FastAPI API -> PostgreSQL.
+#   cp .env.example .env   # fill in the REQUIRED values
+#   docker compose up -d --build
+#   docker compose --profile observability up -d     # + Prometheus and Grafana
+# Only Caddy publishes ports (80/443). The API, web app and database are reachable only on the internal network.
+name: aegistwin
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aegis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-aegistwin}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  backend:
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    image: aegistwin-api:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AEGIS_ENV: production
+      AEGIS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aegis}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aegistwin}
+      AEGIS_COOKIE_SECURE: "true"
+      AEGIS_CORS_ORIGINS: ${AEGIS_PUBLIC_BASE_URL:?set AEGIS_PUBLIC_BASE_URL in .env}
+      AEGIS_PUBLIC_BASE_URL: ${AEGIS_PUBLIC_BASE_URL}
+      AEGIS_BOOTSTRAP_ADMIN_EMAIL: ${AEGIS_BOOTSTRAP_ADMIN_EMAIL:?set the first administrator e-mail}
+      AEGIS_BOOTSTRAP_ADMIN_PASSWORD: ${AEGIS_BOOTSTRAP_ADMIN_PASSWORD:?set the first administrator password}
+      AEGIS_ALLOW_REGISTRATION: ${AEGIS_ALLOW_REGISTRATION:-true}
+      AEGIS_DEMO_ENABLED: ${AEGIS_DEMO_ENABLED:-true}
+      AEGIS_METRICS_TOKEN: ${AEGIS_METRICS_TOKEN:-}   # /metrics is 403 unless the caller is on localhost or sends "Authorization: Bearer <token>" (Prometheus does)
+      AEGIS_ANTHROPIC_API_KEY: ${AEGIS_ANTHROPIC_API_KEY:-}
+      AEGIS_ANTHROPIC_MODEL: ${AEGIS_ANTHROPIC_MODEL:-claude-sonnet-5-6}
+      AEGIS_SMTP_HOST: ${AEGIS_SMTP_HOST:-}
+      AEGIS_SMTP_PORT: ${AEGIS_SMTP_PORT:-587}
+      AEGIS_SMTP_USER: ${AEGIS_SMTP_USER:-}
+      AEGIS_SMTP_PASSWORD: ${AEGIS_SMTP_PASSWORD:-}
+      AEGIS_MAIL_FROM: ${AEGIS_MAIL_FROM:-no-reply@example.invalid}
+    volumes:
+      - models:/app/models # model registry (promotions / retrained candidates survive restarts)
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [internal]
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/frontend.Dockerfile
+      args:
+        BACKEND_URL: http://backend:8000
+    image: aegistwin-web:local
+    restart: unless-stopped
+    depends_on: [backend]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [internal]
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web, backend]
+    environment:
+      AEGIS_DOMAIN: ${AEGIS_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [internal]
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:latest
+    restart: unless-stopped
+    environment:
+      METRICS_TOKEN: ${AEGIS_METRICS_TOKEN:?set AEGIS_METRICS_TOKEN to use Prometheus}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - printf %s "$$METRICS_TOKEN" > /tmp/metrics_token && exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
+    networks: [internal]
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:latest
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD to use Grafana}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: ${AEGIS_PUBLIC_BASE_URL}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+    depends_on: [prometheus]
+    networks: [internal]
+
+volumes:
+  pgdata:
+  models:
+  caddy_data:
+  caddy_config:
+  promdata:
+  grafanadata:
+
+networks:
+  internal:

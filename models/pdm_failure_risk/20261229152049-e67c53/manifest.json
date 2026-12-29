@@ -1,0 +1,33 @@
+{
+  "name": "pdm_failure_risk",
+  "version": "20261229152049-e67c53",
+  "kind": "trained",
+  "created_at": "2026-12-29T15:20:49+00:00",
+  "artifact_sha256": "666f4d97d16dc910058efb7470f3f800469f57d8d704e659499934eba1582a4d",
+  "artifact_bytes": 562590,
+  "family": "gradient_boosting",
+  "dataset": "ai4i2020",
+  "dataset_version": "e67c53df06cf",
+  "features": [
+    "air_temp_k",
+    "process_temp_k",
+    "rpm",
+    "torque_nm",
+    "tool_wear_min",
+    "temp_diff_k",
+    "power_w",
+    "wear_torque",
+    "type_L",
+    "type_M",
+    "type_H"
+  ],
+  "seed": 42,
+  "task": "failure_risk",
+  "headline": {
+    "precision": 1.0,
+    "recall": 0.7794117647058824,
+    "f1": 0.8760330578512396,
+    "roc_auc": 0.9675054804530508,
+    "pr_auc": 0.8969521440536375
+  }
+}

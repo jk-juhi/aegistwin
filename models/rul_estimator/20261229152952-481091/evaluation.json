@@ -1,0 +1,85 @@
+{
+  "task": "remaining useful life regression (cycles)",
+  "dataset": "cmapss_fd001",
+  "dataset_version": "4810917da86b",
+  "selected_family": "xgboost",
+  "selection_criterion": "lowest GroupKFold(5, by engine) RMSE on training engines",
+  "cv": {
+    "ridge": {
+      "cv_rmse_all_cycles": 17.133407114102496,
+      "cv_mae_all_cycles": 13.288093479454876
+    },
+    "random_forest": {
+      "cv_rmse_all_cycles": 13.58235936913292,
+      "cv_mae_all_cycles": 9.294030223466725
+    },
+    "gradient_boosting": {
+      "cv_rmse_all_cycles": 12.8829611043496,
+      "cv_mae_all_cycles": 8.85177339636768
+    },
+    "xgboost": {
+      "cv_rmse_all_cycles": 12.664951827976374,
+      "cv_mae_all_cycles": 8.632595793127805
+    }
+  },
+  "test": {
+    "ridge": {
+      "rmse": 18.307621989521667,
+      "rmse_vs_clipped_truth": 17.20604209145533,
+      "mae": 15.215695290700083,
+      "nasa_score": 535.8339861105352,
+      "r2": 0.8059094775244076
+    },
+    "random_forest": {
+      "rmse": 14.190130663406249,
+      "rmse_vs_clipped_truth": 13.072984857213468,
+      "mae": 10.588104204896945,
+      "nasa_score": 283.12218606031905,
+      "r2": 0.8833960547776495
+    },
+    "gradient_boosting": {
+      "rmse": 14.503704728713561,
+      "rmse_vs_clipped_truth": 13.35391047953758,
+      "mae": 10.640473045022734,
+      "nasa_score": 306.86066635785124,
+      "r2": 0.8781856772174875
+    },
+    "xgboost": {
+      "rmse": 14.496184499914321,
+      "rmse_vs_clipped_truth": 13.322240368805392,
+      "mae": 10.86801010131836,
+      "nasa_score": 298.7119833986511,
+      "r2": 0.8783119668934144
+    }
+  },
+  "selected_test": {
+    "rmse": 14.496184499914321,
+    "rmse_vs_clipped_truth": 13.322240368805392,
+    "mae": 10.86801010131836,
+    "nasa_score": 298.7119833986511,
+    "r2": 0.8783119668934144
+  },
+  "uncertainty": {
+    "method": "Mondrian split-conformal (absolute residual) per predicted-RUL bin",
+    "nominal_coverage": 0.8,
+    "bins": [
+      30.0,
+      70.0,
+      110.0
+    ],
+    "halfwidths": [
+      6.208420415719351,
+      14.413458391493121,
+      25.955669283670492,
+      9.616262005603854
+    ],
+    "calibration_engines": 20,
+    "test_empirical_coverage": 0.79,
+    "test_mean_interval_width": 30.271860310022735
+  },
+  "window": 30,
+  "rul_clip": 125,
+  "train_seconds": 525.2,
+  "lstm": "Not evaluated in this release: the rolling-window feature models are the reference; a recurrent network is listed under future work. No LSTM claim is made.",
+  "limitations": "Simulated turbofan data, single operating condition and fault mode (FD001). Intervals are calibrated on 20 engines only; coverage on the test set is reported above and may deviate from nominal."
+}
