@@ -14,7 +14,7 @@ AEGISTWIN is a *defensive* demonstration platform. This document describes how t
 * Account lockout: 5 failed logins lock the account for 5 minutes (HTTP 423; counters and `locked_until` are stored on the user row), on top of the per-IP rate limit.
 * Sessions: 256-bit random opaque token → only its SHA-256 hash is stored (`sessions.token_hash`); 12-hour lifetime; revocable (logout revokes server-side). Cookie `aegis_session`: `HttpOnly`, `SameSite=Lax`, `Secure` in production, path `/`.
 * Password reset: single-use, expiring token, stored hashed; the response never reveals whether an address exists. Without SMTP configured the link is written to the server log (development only).
-* WebSocket: a single-use, 120-second token from `POST /api/auth/ws-token`; the origin is checked in production.
+* WebSocket: a single-use, 120-second token from `POST /api/auth/ws-token`; in production the `Origin` must be a configured origin or the page's own origin (same host as the `Host` header).
 * Registration creates a `viewer` (least privilege). Roles are changed only by an administrator and the change is audited.
 * The **guest demo** account (`demo@aegistwin.dev`, role analyst) can only be entered through `POST /api/auth/demo`; password login for it is refused. All guests share this one account, so guest sessions are **not private** and profile/password changes are disabled for it. Disable with `AEGIS_DEMO_ENABLED=false`.
 

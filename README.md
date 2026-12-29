@@ -88,6 +88,8 @@ Taken from the running application (production build, guest analyst session, sim
 
 See [docs/INSTALL.md](docs/INSTALL.md). In short: PostgreSQL → `uv sync && alembic upgrade head` → `uvicorn aegistwin.main:app` → `npm ci && npm run dev` → open <http://localhost:3000> → **Explore Live Demo**.
 
+One link, no manual steps: `bash scripts/demo.sh start` runs the whole product (database, API, web, proxy) at <http://localhost:7860> ([docs/INSTALL.md](docs/INSTALL.md#one-link-demo-the-whole-product-behind-one-address)).
+
 Container stack: `cp .env.example .env`, fill in the secrets, `docker compose up -d` ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 ## Demo scenario (5 minutes)

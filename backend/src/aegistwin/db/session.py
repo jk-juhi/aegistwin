@@ -17,7 +17,11 @@ _maker: async_sessionmaker[AsyncSession] | None = None
 
 
 def async_url(url: str) -> str:
-    return url.replace("postgresql://", "postgresql+psycopg://", 1) if url.startswith("postgresql://") else url
+    """Accept the URL forms hosting providers hand out (postgres://, postgresql://) and select the psycopg3 driver."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
 
 
 def get_engine() -> AsyncEngine:

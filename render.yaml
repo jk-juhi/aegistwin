@@ -1,0 +1,42 @@
+# Render Blueprint: the API (Docker) + PostgreSQL. The frontend goes to Vercel (see docs/DEPLOYMENT.md).
+# Render dashboard -> New -> Blueprint -> pick this repository. Values marked `sync: false` are asked for in the dashboard (never committed).
+# NOTE: the API must stay at ONE always-on instance (the simulation engine is a singleton). Free instances sleep, which stops the simulation,
+# so a paid plan is used here. Plan names and prices are Render's; check them before you apply the blueprint.
+databases:
+  - name: aegistwin-db
+    plan: basic-256mb
+    databaseName: aegistwin
+    user: aegis
+
+services:
+  - type: web
+    name: aegistwin-api
+    runtime: docker
+    dockerfilePath: ./infra/docker/backend.Dockerfile
+    dockerContext: .
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /readyz
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: AEGIS_ENV
+        value: production
+      - key: AEGIS_COOKIE_SECURE
+        value: "true"
+      - key: AEGIS_DATABASE_URL
+        fromDatabase:
+          name: aegistwin-db
+          property: connectionString
+      - key: AEGIS_METRICS_TOKEN
+        generateValue: true
+      # fill in after the Vercel deploy, e.g. https://aegistwin.vercel.app (no trailing slash)
+      - key: AEGIS_CORS_ORIGINS
+        sync: false
+      - key: AEGIS_PUBLIC_BASE_URL
+        sync: false
+      # optional: an administrator account (password at least 12 characters). Leave empty for guest-demo-only.
+      - key: AEGIS_BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: AEGIS_BOOTSTRAP_ADMIN_PASSWORD
+        sync: false

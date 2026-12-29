@@ -28,16 +28,16 @@ Last updated: 2026-12-29. Environment: one WSL2 machine, no Docker, no GitHub ac
 - [x] **P9 Correlation engine** – verdicts R1–R5, evidence graph, hypotheses incl. coincidence, calibration regressions
 - [~] **P10 AI analyst** – rules-based mode verified live; **LLM mode tested only against a scripted fake client** (no API key)
 - [x] **P11 Auth, RBAC, audit, hardening** – 4 roles, server-side sessions, CSRF header, lockout, rate limits, audit log, production start-up checks. *No external security audit.*
-- [x] **P12 Automated tests** – pytest 75 passed (incl. 32 DB-backed API tests), vitest 15 passed, Playwright suite (see below), 26-check end-to-end smoke script
+- [x] **P12 Automated tests** – pytest 80 passed (incl. 32 DB-backed API tests and the WebSocket origin guard), vitest 15 passed, Playwright suite (see below), 26-check end-to-end smoke script
 - [~] **P13 Deployment config + CI/CD** – Dockerfiles, compose, Caddy TLS proxy, Prometheus/Grafana, backup/restore/health scripts, GitHub Actions CI + deploy workflows **written; none of them executed** (no Docker, no GitHub)
-- [!] **P14 Cloud deployment + public URL verification** – blocked: needs a hosting account/VM, a domain or IP, GitHub repo + secrets. **No public URL exists and none is claimed.** Steps: `docs/DEPLOYMENT.md`
+- [!] **P14 Cloud deployment + public URL verification** – blocked: needs a hosting account/VM, a domain or IP, GitHub repo + secrets. **No permanent public URL exists and none is claimed.** (A temporary localhost.run tunnel to a development machine was used for a live demo; it rotates and is not a deployment.) `scripts/demo.sh` runs the one-link stack locally. Steps: `docs/DEPLOYMENT.md`
 - [x] **P15 Docs** – README, INSTALL, ARCHITECTURE, ML, DATASETS, CORRELATION, SECURITY, DEPLOYMENT, TESTING, LIMITATIONS, FUTURE, API (generated), DATABASE (generated), screenshots
 
 ## Verification record
 
 | Check | Result |
 |---|---|
-| `pytest` (backend) | 75 passed |
+| `pytest` (backend) | 80 passed |
 | `ruff check src tests` | clean |
 | `vitest run` | 15 passed |
 | `tsc --noEmit` (strict) | clean |

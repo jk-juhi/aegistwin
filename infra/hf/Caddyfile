@@ -1,0 +1,19 @@
+# Front door of the single-container (Hugging Face Spaces) deployment. TLS is terminated by the platform, so this is plain HTTP on $PORT.
+{
+	admin off
+	auto_https off
+	# the tunnel / platform in front of us runs on this host or a private network: keep its X-Forwarded-For so rate limits see real client addresses
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT} {
+	@backend path /api/* /ws /healthz /readyz
+	handle @backend {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}

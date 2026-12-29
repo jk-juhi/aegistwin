@@ -65,3 +65,35 @@ A deployment counts only after `infra/scripts/healthcheck.sh https://<your domai
 | CI/CD execution | No GitHub repository or authentication | Push the repository, add the secrets listed in `deploy.yml`, run the workflows |
 | LLM mode of the AI analyst | No Anthropic API key available | Set `AEGIS_ANTHROPIC_API_KEY`; the assistant switches mode automatically and says so in the UI |
 | Password-reset e-mail | No SMTP server | Set `AEGIS_SMTP_*` |
+
+
+## Split deployment: frontend on Vercel, API + PostgreSQL on Render *(prepared, not executed)*
+
+Vercel runs only the Next.js frontend. The API is a long-running singleton with WebSockets, so it runs on a separate always-on host; `render.yaml` describes that for Render (Docker service + PostgreSQL).
+
+1. Push the repository to GitHub.
+2. Render → New → **Blueprint** → select the repository. It creates `aegistwin-api` and `aegistwin-db`. Wait for the first build (it downloads the public datasets) and check `https://<api>/readyz`.
+3. Vercel → Add New → Project → import the repository, **Root Directory = `frontend`**, environment variables `BACKEND_URL=https://<api>` and `NEXT_PUBLIC_WS_URL=wss://<api>/ws` (both are read at build time), Deploy.
+4. Back in Render set `AEGIS_CORS_ORIGINS` and `AEGIS_PUBLIC_BASE_URL` to the Vercel URL (no trailing slash) and redeploy the API. In production the WebSocket accepts only the configured origins and its own origin (the `Origin` host equals the request's `Host` header, which a cross-site page cannot change); because the WebSocket here connects to the API host directly, the configured origin is what lets the Vercel page in.
+5. Verify: open the Vercel URL → Explore Live Demo → the dashboard shows "Live".
+
+REST calls go through Vercel's rewrite (`/api/*` → `BACKEND_URL`), so the session cookie stays first-party. Only the WebSocket connects to the API host directly, authenticated by a single-use token.
+
+
+## Single-container deployment: Hugging Face Spaces *(prepared; needs a PRO subscription – not free)*
+
+> **Tried 2026-12-29: Hugging Face answered `402 Payment Required` – Docker Spaces on free cpu-basic now require a PRO subscription (Static Spaces are still free but cannot run this backend). Nothing was created or uploaded.** The all-in-one image below still works on any Docker host (a VM, Oracle Cloud Always Free, a PRO Space).
+
+The root `Dockerfile` builds ONE image with PostgreSQL, the API, the Next.js app and Caddy (`infra/hf/start.sh` starts them; Caddy is the only public port, 7860). Hugging Face Spaces (Docker SDK; PRO subscription required at the time of writing) builds and serves it at a public `https://<user>-<space>.hf.space` address.
+
+```
+uvx --from huggingface_hub hf auth login          # once; paste a *write* token from huggingface.co/settings/tokens
+uv run --no-project --with huggingface_hub python scripts/deploy_hf.py <hf-username>/aegistwin
+```
+
+The script creates the public Space, uploads a clean copy of the repository (no secrets or build artefacts) with a Space README, waits for the Docker build, and only prints "verified" if the public URL answers 200 on `/readyz`, `/api/public/status` and `/`.
+
+* **Verified natively:** `start.sh` + the Caddy config were run outside Docker against the real backend/frontend (PostgreSQL → migrations → API → Next.js → Caddy on :7860) and 29 browser tests passed against that stack, including the live WebSocket through the proxy and the scenario → incident flow. **The Docker image itself has never been built** (no Docker here); the Space build is its first real build.
+* **Sleep behaviour:** a Space sleeps after a period without visitors and restarts from an empty database (everything is simulated, so nothing is lost). Use the direct `*.hf.space` URL: inside the embedded frame on huggingface.co the login cookie is not sent.
+* Optional administrator: add Space *secrets* `AEGIS_BOOTSTRAP_ADMIN_EMAIL` and `AEGIS_BOOTSTRAP_ADMIN_PASSWORD` (at least 12 characters). Without them only the guest demo and self-registration exist.
+* `AEGIS_ANTHROPIC_API_KEY` as a Space secret enables the LLM mode of the AI analyst (it has never been exercised against the live API).
